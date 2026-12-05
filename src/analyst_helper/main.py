@@ -22,9 +22,8 @@ def main():
                 data = get_data(params)
 
             case "4":
-                data = get_data(
-                    {'jql': 'project=KAFKA AND (assignee IS NOT EMPTY OR reporter IS NOT EMPTY)', 'maxResults': '1000',
-                     'fields': 'assignee,reporter'})
+                params = get_query(4)
+                data = get_data(params)
 
             case "5":
                 username = input("\nВведите имя пользователя: ")
