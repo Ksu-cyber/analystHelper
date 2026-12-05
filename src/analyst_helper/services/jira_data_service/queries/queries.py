@@ -44,7 +44,7 @@ def get_query(task_number, statuses=None, username=None):
 # Задание 3
 def query_for_open_resolved_issues(statuses):
     return {
-        'jql': f'project={PROJECT} AND status IN ({statuses}) ',
+        'jql': f'project={PROJECT} AND status IN ({statuses})',
         'maxResults': MAX_RESULTS,
         'fields': 'created,resolutiondate'
     }
