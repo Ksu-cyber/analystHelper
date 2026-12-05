@@ -5,7 +5,7 @@ from exception import JiraAPIException
 
 load_dotenv()
 
-def make_request(payload):
+def get_data(payload):
     try:
         response = requests.get(os.getenv('JIRA_URL'), params=payload)
         response.raise_for_status()
