@@ -1,5 +1,5 @@
 from services.jira_data_service.jira_data_service import get_data
-from src.analyst_helper.services.chart_service.char_service import task_1
+from src.analyst_helper.services.chart_service.chart_service import *
 from src.analyst_helper.services.jira_data_service.queries.queries import get_query
 
 
@@ -17,7 +17,7 @@ def main():
             case "2":
                 params = get_query(2)
                 data = get_data(params)
-
+                task_2(data)
             case "3":
                 params = get_query(3)
                 data = get_data(params)
