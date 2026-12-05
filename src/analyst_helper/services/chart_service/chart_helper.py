@@ -25,3 +25,16 @@ def get_days_by_statuses(issue):
             previous_date = current_date
 
     return statuses_spent_time
+
+def get_assignee_start_date(assignee, issue):
+    created_date = datetime.strptime(issue['fields']['created'], '%Y-%m-%dT%H:%M:%S.%f%z')
+    changelog_histories = issue['changelog']['histories']
+
+    for history in changelog_histories:
+        for item in history['items']:
+            if item['field'] == 'assignee' and item['toString'] == assignee:
+                print(item['toString'])
+                assignee_start_date = datetime.strptime(history['created'], '%Y-%m-%dT%H:%M:%S.%f%z')
+                return assignee_start_date
+
+    return created_date
