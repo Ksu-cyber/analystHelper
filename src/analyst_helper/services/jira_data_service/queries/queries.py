@@ -1,3 +1,4 @@
+# Параметры для запроса к api Jira
 PROJECT = "KAFKA"
 MAX_RESULTS = 1000
 STATUSES = "Closed, Resolved"
@@ -26,6 +27,19 @@ QUERIES = {
         'fields': 'priority'
     }
 }
+
+def get_query(task_number, statuses=None, username=None):
+    match task_number:
+        case 1 | 2 | 4 | 6:
+            return QUERIES[task_number]
+        case 3:
+            return query_for_open_resolved_issues(statuses)
+        case 5:
+            if not username:
+                raise ValueError("Для задания 5 нужно указать username")
+            return query_for_user(username)
+        case _:
+            raise ValueError(f"Неизвестный номер задания: {task_number}")
 
 # Задание 3
 def query_for_open_resolved_issues(statuses):
