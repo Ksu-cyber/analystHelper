@@ -1,7 +1,6 @@
 from collections import defaultdict
-import numpy as np
 import matplotlib.pyplot as plt
-from datetime import datetime, timedelta
+from datetime import datetime
 from src.analyst_helper.services.chart_service.chart_helper import get_days_by_statuses, get_assignee_start_date
 
 
