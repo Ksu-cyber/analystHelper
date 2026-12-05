@@ -1,7 +1,6 @@
 import os
 import requests
 from dotenv import load_dotenv
-from exception import JiraAPIException
 
 load_dotenv()
 
@@ -11,4 +10,4 @@ def get_data(payload):
         response.raise_for_status()
         return response.json()['issues']
     except requests.exceptions.RequestException as e:
-        raise JiraAPIException(f"Ошибка при запросе к JIRA: {e}")
+        raise Exception(f"Ошибка при запросе к JIRA: {e}")
