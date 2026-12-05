@@ -25,7 +25,7 @@ def main():
             case "4":
                 params = get_query(4)
                 data = get_data(params)
-
+                task_4(data)
             case "5":
                 username = input("\nВведите имя пользователя: ")
                 params = get_query(5, username=username)
