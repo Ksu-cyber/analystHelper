@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 
+
 # Вспомогательная функция для определения у задачи количества дней, проведенных в том или ином статусе
 def get_days_by_statuses(issue):
     changelog_histories = issue['changelog']['histories']
@@ -25,6 +26,7 @@ def get_days_by_statuses(issue):
             previous_date = current_date
 
     return statuses_spent_time
+
 
 # Вспомогательная функция для получения стартовой даты, когда assignee пользователь начал работу над задачей
 def get_assignee_start_date(assignee, issue):

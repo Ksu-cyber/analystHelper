@@ -21,6 +21,7 @@ def task_1(issues):
     plt.ylabel('Количество задач')
     plt.show()
 
+
 # Построение графиков с распределением задач по количеству проведенных дней в определенном статусе
 def task_2(issues):
     statuses_data ={}
@@ -41,6 +42,7 @@ def task_2(issues):
         plt.ylabel('Количество задач')
         plt.title(f'Распределение времени в состоянии {status}')
         plt.show()
+
 
 # Построение графика, покзывающего количество открытых и закрытых задач по дня и их накопительного эффекта
 def task_3(issues):
@@ -97,6 +99,7 @@ def task_3(issues):
 
     plt.show()
 
+
 # Построение графика топ-30 юзеров по количеству задач, в которых он числится ассайнером и репортером
 def task_4(issues):
     user_task_count = defaultdict(int)
@@ -134,6 +137,7 @@ def task_4(issues):
     plt.tight_layout()
     plt.show()
 
+
 # Построение распределение задач по затраченным дням для определенного пользователя
 def task_5(issues, username):
     issue_count_by_spent_days = defaultdict(int)
@@ -155,6 +159,7 @@ def task_5(issues, username):
     plt.title(f'Гистограмма времени выполнения задач пользователя {username}')
     plt.grid(axis='y', alpha=0.3)
     plt.show()
+
 
 # Построение распределение задач по приоритетам
 def task_6(issues):
