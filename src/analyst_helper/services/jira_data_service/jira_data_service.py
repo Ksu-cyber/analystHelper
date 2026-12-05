@@ -1,12 +1,12 @@
-import os
 import requests
-from dotenv import load_dotenv
+from config_reader import read_query_config
 
-load_dotenv()
+_config = read_query_config()
+JIRA_URL = _config.get("query", "jira_url")
 
 def get_data(payload):
     try:
-        response = requests.get(os.getenv('JIRA_URL'), params=payload)
+        response = requests.get(JIRA_URL, params=payload)
         response.raise_for_status()
         return response.json()['issues']
     except requests.exceptions.RequestException as e:

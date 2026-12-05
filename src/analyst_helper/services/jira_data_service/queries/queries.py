@@ -1,7 +1,10 @@
+from config_reader import read_query_config
+
 # Параметры для запроса к api Jira
-PROJECT = "KAFKA"
-MAX_RESULTS = 1000
-STATUSES = "Closed, Resolved"
+_config = read_query_config()
+PROJECT = _config.get("query", "project")
+MAX_RESULTS = _config.getint("query", "max_results")
+STATUSES = _config.get("query", "closed_statuses")
 
 QUERIES = {
     1: {
@@ -33,7 +36,7 @@ QUERIES = {
     }
 }
 
-def get_query(task_number, statuses=None, username=None):
+def get_query(task_number, username=None):
     match task_number:
         case 1 | 2 | 3 | 4 | 6:
             return QUERIES[task_number]
