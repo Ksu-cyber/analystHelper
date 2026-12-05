@@ -21,7 +21,7 @@ def main():
             case "3":
                 params = get_query(3)
                 data = get_data(params)
-
+                task_3(data)
             case "4":
                 params = get_query(4)
                 data = get_data(params)

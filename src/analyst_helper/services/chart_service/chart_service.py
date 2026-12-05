@@ -1,3 +1,4 @@
+from collections import defaultdict
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime, timedelta
@@ -41,3 +42,64 @@ def task_2(issues):
         plt.ylabel('Количество задач')
         plt.title(f'Распределение времени в состоянии {status}')
         plt.show()
+
+# Построение графика, покзывающего количество открытых и закрытых задач по дня и их накопительного эффекта
+def task_3(issues):
+    created_dates = defaultdict(int)
+    resolved_dates = defaultdict(int)
+
+    for issue in issues:
+        created_date = datetime.strptime(issue['fields']['created'], '%Y-%m-%dT%H:%M:%S.%f%z').date()
+        created_dates[created_date] += 1
+
+        if issue['fields']['resolutiondate']:
+            resolved_date = datetime.strptime(issue['fields']['resolutiondate'], '%Y-%m-%dT%H:%M:%S.%f%z').date()
+            resolved_dates[resolved_date] += 1
+
+    # Все уникальные отсортированные даты
+    all_dates = sorted(set(created_dates.keys()) | set(resolved_dates.keys()))
+
+    # Накопительные суммы
+    created_cumulative = []
+    resolved_cumulative = []
+
+    # Счётчики для промежуточной суммы задач
+    created_task_count = 0
+    resolved_task_count = 0
+
+    # Накопительные значения для каждой даты из all_dates
+    for date in all_dates:
+        created_task_count += created_dates.get(date, 0)
+        resolved_task_count += resolved_dates.get(date, 0)
+        created_cumulative.append(created_task_count)
+        resolved_cumulative.append(resolved_task_count)
+
+    # Обычные (не накопительные) значения для каждой даты из all_dates
+    created_daily = [created_dates.get(date, 0) for date in all_dates]
+    resolved_daily = [resolved_dates.get(date, 0) for date in all_dates]
+
+    plt.figure(figsize=(10, 6))
+
+    plt.plot(all_dates, created_daily, label='Количество заведенных задач (в день)', color='#95ab97')
+    plt.plot(all_dates, created_cumulative, label='Накопительный итог заведенных задач', color='#95ab97',
+             linestyle='dashed')
+
+    plt.plot(all_dates, resolved_daily, label='Количество закрытых задач (в день)', color='#d48ca5')
+    plt.plot(all_dates, resolved_cumulative, label='Накопительный итог закрытых задач', color='#d48ca5',
+             linestyle='dashed')
+
+    plt.xlabel('Дата')
+    plt.ylabel('Количество задач')
+    plt.title('График заведенных и закрытых задач с накопительным итогом')
+    plt.legend()
+    plt.grid(True)
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+
+    plt.show()
+
+
+
+
+
+
