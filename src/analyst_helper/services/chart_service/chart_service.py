@@ -2,7 +2,7 @@ from collections import defaultdict
 import numpy as np
 import matplotlib.pyplot as plt
 from datetime import datetime, timedelta
-from src.analyst_helper.services.chart_service.chart_helper import get_days_by_statuses
+from src.analyst_helper.services.chart_service.chart_helper import get_days_by_statuses, get_assignee_start_date
 
 
 # Построение графика с распределением задач по количеству потраченных дней
@@ -135,3 +135,23 @@ def task_4(issues):
     plt.tight_layout()
     plt.show()
 
+def task_5(issues, username):
+    issue_count_by_spent_days = defaultdict(int)
+
+    for issue in issues:
+        start_date = get_assignee_start_date(username, issue)
+        closed_date = datetime.strptime(issue['fields']['resolutiondate'], '%Y-%m-%dT%H:%M:%S.%f%z')
+
+        issue_spent_days = (closed_date - start_date).days
+        issue_count_by_spent_days[issue_spent_days] += 1
+
+    spent_days = [spent_days for spent_days, count in issue_count_by_spent_days.items()]
+    count = [count for spent_days, count in issue_count_by_spent_days.items()]
+
+    plt.figure(figsize=(10, 6))
+    plt.bar(spent_days, count, color='#c8a8e6', edgecolor='#5a4e66')
+    plt.xlabel(f'Затраченные дни на выполнение задачи')
+    plt.ylabel('Количество задач')
+    plt.title(f'Гистограмма времени выполнения задач пользователя {username}')
+    plt.grid(axis='y', alpha=0.3)
+    plt.show()

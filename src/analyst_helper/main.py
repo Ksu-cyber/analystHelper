@@ -30,7 +30,7 @@ def main():
                 username = input("\nВведите имя пользователя: ")
                 params = get_query(5, username=username)
                 data = get_data(params)
-
+                task_5(data, username)
             case "6":
                 params = get_query(6)
                 data = get_data(params)
