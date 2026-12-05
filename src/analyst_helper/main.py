@@ -34,7 +34,7 @@ def main():
             case "6":
                 params = get_query(6)
                 data = get_data(params)
-
+                task_6(data)
             case "0":
                 exit(0)
 

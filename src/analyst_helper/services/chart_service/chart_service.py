@@ -155,3 +155,21 @@ def task_5(issues, username):
     plt.title(f'Гистограмма времени выполнения задач пользователя {username}')
     plt.grid(axis='y', alpha=0.3)
     plt.show()
+
+def task_6(issues):
+    issue_count_by_priority = defaultdict(int)
+
+    for issue in issues:
+        priority_name = issue['fields']['priority']['name']
+        issue_count_by_priority[priority_name] += 1
+
+    priority = [priority for priority, count in issue_count_by_priority.items()]
+    count = [count for priority, count in issue_count_by_priority.items()]
+
+    plt.figure(figsize=(10, 6))
+    plt.bar(priority, count, color='#c8a8e6', edgecolor='#5a4e66')
+    plt.xlabel(f'Приоритет')
+    plt.ylabel('Количество задач')
+    plt.title('Распределение задач по приоритетам')
+    plt.grid(axis='y', alpha=0.3)
+    plt.show()
