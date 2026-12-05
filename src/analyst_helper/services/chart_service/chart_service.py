@@ -98,8 +98,40 @@ def task_3(issues):
 
     plt.show()
 
+# Построение графика топ-30 юзеров по количеству задач, в которых он числится ассайнером и репортером
+def task_4(issues):
+    user_task_count = defaultdict(int)
 
+    for issue in issues:
+        assignee = issue['fields']['assignee']
+        if assignee:
+            assignee_name = assignee['displayName']
+            user_task_count[assignee_name] += 1
 
+        reporter = issue['fields']['reporter']
+        if reporter:
+            reporter_name = reporter['displayName']
+            user_task_count[reporter_name] += 1
 
+    # Сортируем по количеству задач (по убыванию) и берём первые 30
+    top_30_users = sorted(
+        user_task_count.items(), # Получаем пары ключ-значение (имя - кол-во задач)
+        key=lambda item: item[1], # Сортируем по кол-во задач
+        reverse=True # По убыванию
+    )[:30]
 
+    names = [name for name, count in top_30_users]
+    counts = [count for name, count in top_30_users]
+
+    names.reverse()
+    counts.reverse()
+
+    plt.figure(figsize=(10, 8))
+    plt.barh(names, counts, color='#c8a8e6', edgecolor='#5a4e66')
+    plt.grid(axis='x', alpha=0.3)
+    plt.xlabel('Количество задач')
+    plt.ylabel('Пользователь')
+    plt.title('Топ-30 пользователей по количеству задач')
+    plt.tight_layout()
+    plt.show()
 
