@@ -134,6 +134,7 @@ def task_4(issues):
     plt.tight_layout()
     plt.show()
 
+# Построение распределение задач по затраченным дням для определенного пользователя
 def task_5(issues, username):
     issue_count_by_spent_days = defaultdict(int)
 
@@ -155,6 +156,7 @@ def task_5(issues, username):
     plt.grid(axis='y', alpha=0.3)
     plt.show()
 
+# Построение распределение задач по приоритетам
 def task_6(issues):
     issue_count_by_priority = defaultdict(int)
 
