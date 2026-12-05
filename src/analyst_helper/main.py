@@ -18,7 +18,7 @@ def main():
                 data = get_data(params)
 
             case "3":
-                params = get_query(3, statuses="Open, Resolved")
+                params = get_query(3)
                 data = get_data(params)
 
             case "4":
