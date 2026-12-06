@@ -1,7 +1,7 @@
 from services.jira_data_service.jira_data_service import get_data
 from src.analyst_helper.services.chart_service.chart_service import *
 from src.analyst_helper.services.jira_data_service.queries.queries import get_query
-
+import sys
 
 def main():
     is_running = True
@@ -36,7 +36,7 @@ def main():
                 data = get_data(params)
                 task_6(data)
             case "0":
-                exit(0)
+                sys.exit()
 
             case _:
                 print("Неверный выбор задачи. Пожалуйста, выберите 1, 2, 3, 4, 5 или 6.")
